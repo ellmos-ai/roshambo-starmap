@@ -1,0 +1,13 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SECURITY.md
+include SKILL.md
+include llm.txt
+include llms.txt
+include render.py
+recursive-include starmap *.py
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod] *.pyo .pytest_cache .pytest_temp .ruff_cache _logs LOCK*.txt

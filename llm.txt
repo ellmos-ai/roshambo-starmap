@@ -1,0 +1,9 @@
+# roshambo-starmap
+
+Archived static evidence artefact of the Roshambo multi-vendor swarm field run (27 agents, 2 hosts, 1,226 collisions).
+
+- Primary LLM guide: [llms.txt](llms.txt)
+- Agent skill entrypoint: [SKILL.md](SKILL.md)
+- Human overview: [README.md](README.md)
+- Offline simulation views: `replay/index.html`, `planetarium.html`
+- Verify locally: `pytest -p no:cacheprovider -ra -v` and `ruff check --no-cache .`

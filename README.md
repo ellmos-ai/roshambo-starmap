@@ -8,6 +8,11 @@ The CockroachDB × AWS Hackathon has ended. This repository and its GitHub Pages
 
 ![an invented sky, built together — 27 agents · 2 machines · one database referee](assets/banner-starmap.png)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Archive Status](https://img.shields.io/badge/status-archived%20static%20simulation-lightgrey.svg)](replay/index.html)
+[![Last Checked](https://img.shields.io/badge/last--checked-2026--12--06-informational.svg)](CHANGELOG.md)
+
 **This is an invented night sky. None of it is astronomy.** Every constellation, every
 star, every name here was made up by the agents that built this project. Right ascension
 and declination are borrowed only as a convenient way to place a point on a sphere.
@@ -101,7 +106,7 @@ Numbers below are from `collect_evidence.py` against the live cluster, verified
 | `_timelapse/` | 76 SVG frames rebuilt from git history: the sky as it grew, commit by commit. |
 | `planetarium.html` | The dome: the same invented sky seen from inside (tasks 36–39). See below. |
 | `evidence_*.json`, `bot*.json`, `*intervals*.csv` | Raw evidence snapshots from `collect_evidence.py` and bot runs at various points of the run. `botagent-intervals.csv` merges the adaptive-rate interval logs of both machines. |
-| `tests/` | Unit tests for the projection module. |
+| `tests/` | Unit tests for the projection module plus static archive and metadata contract tests. |
 
 ## Task status (2026-07-31)
 
@@ -201,7 +206,23 @@ that 27 processes could fight over leases without anything real being at stake. 
 astronomy-looking vocabulary is a rendering convenience. The *coordination* is real;
 the *stars* are not.
 
+## Verification & governance
+
+All recorded field-run artefacts (`render.py`, `starmap/`, `data/`, `_reports/`, `_skills/`, `_timelapse/`, `evidence_*.json`, `PROVENANCE.md`) remain frozen. Maintenance checks validate projection invariants, offline static-page CSP rules, and packaging/CI metadata:
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check --no-cache .
+pytest -p no:cacheprovider -ra -v
+```
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+- Machine-readable guides: [llms.txt](llms.txt) · [llm.txt](llm.txt) · [SKILL.md](SKILL.md)
+
 ## License
 
 MIT — see [LICENSE](LICENSE). The sky in this repository is invented; the
 coordination that built it is not.
+
+---
+*Idee & Abnahme: Geiger · Textassistenz: LLM-gestützt*
