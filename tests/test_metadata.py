@@ -92,6 +92,7 @@ class TestGitignoreAndCiContracts(unittest.TestCase):
             '"3.13"',
             "workflow_dispatch:",
             "contents: read",
+            '"setuptools>=77.0.3" wheel',
             "pip check",
             "pip install --no-build-isolation --dry-run .",
             "ruff check",
