@@ -29,7 +29,8 @@ The astronomical imagery is fictional. The coordination evidence, replay data, s
 - `_timelapse/`: SVG frames and metadata rebuilt from Git history.
 - `_reports/`: unedited participating-agent and operator reports, including mistakes and limitations.
 - `_skills/`: retained findings from CockroachDB Agent Skills tasks.
-- `tests/`: projection unit tests.
+- `tests/`: stereographic projection unit tests plus static archive and metadata contract tests.
+- `SKILL.md` / `llm.txt`: compact agent entrypoints and verification commands.
 
 ## Evidence and claim boundaries
 
@@ -56,4 +57,4 @@ Roshambo, multi-agent coordination, agentic memory, distributed leases, Cockroac
 
 MIT. See [LICENSE](LICENSE).
 
-Last checked: 2026-11-21
+Last checked: 2026-12-06

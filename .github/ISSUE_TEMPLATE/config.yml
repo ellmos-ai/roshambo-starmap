@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Roshambo Coordinator Issues (Active Project)
+    url: https://github.com/ellmos-ai/roshambo/issues
+    about: For questions or issues about the Roshambo lease coordinator itself, please open an issue in ellmos-ai/roshambo.

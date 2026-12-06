@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roshambo-starmap"
+version = "0.1.0"
+description = "Archived evidence artefact of the Roshambo multi-vendor swarm field run: invented star chart, static replay, and interactive planetarium."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "roshambo-starmap contributors" },
+]
+keywords = [
+    "roshambo",
+    "multi-agent",
+    "cockroachdb",
+    "distributed-leases",
+    "evidence",
+    "replay",
+    "planetarium",
+    "star-chart",
+]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.urls]
+Homepage = "https://ellmos-ai.github.io/roshambo-starmap/replay/"
+Repository = "https://github.com/ellmos-ai/roshambo-starmap"
+Issues = "https://github.com/ellmos-ai/roshambo-starmap/issues"
+Changelog = "https://github.com/ellmos-ai/roshambo-starmap/blob/master/CHANGELOG.md"
+Contributing = "https://github.com/ellmos-ai/roshambo-starmap/blob/master/CONTRIBUTING.md"
+"Code of Conduct" = "https://github.com/ellmos-ai/roshambo-starmap/blob/master/CODE_OF_CONDUCT.md"
+Security = "https://github.com/ellmos-ai/roshambo-starmap/blob/master/SECURITY.md"
+Planetarium = "https://ellmos-ai.github.io/roshambo-starmap/planetarium.html"
+"Parent Project" = "https://github.com/ellmos-ai/roshambo"
+
+[tool.setuptools]
+py-modules = ["render"]
+
+[tool.setuptools.packages.find]
+include = ["starmap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -v --strict-markers"
+xfail_strict = true
+asyncio_default_fixture_loop_scope = "function"
+norecursedirs = [
+    ".git",
+    ".pytest_cache",
+    ".pytest_temp",
+    ".pytest_tmp*",
+    ".ruff_cache",
+    "__pycache__",
+    "_reports",
+    "_skills",
+    "_timelapse",
+    "assets",
+    "data",
+    "docs",
+    "replay",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Historical field-run evidence modules kept verbatim for reproducibility.
+extend-exclude = [
+    "render.py",
+    "starmap",
+    "_scripts",
+    "tests/test_projection.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

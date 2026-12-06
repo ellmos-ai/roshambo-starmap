@@ -1,3 +1,52 @@
+# Historical field-run logs
 _logs/
+
+# Python bytecode & packaging
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test, lint & tool caches
+.pytest_cache/
+.pytest_temp/
+.pytest_tmp*/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Multi-agent locks & internal coordination files
+LOCK*.txt
+LOCK*.guard
+.dirlock*
+MARKETING-LOG.txt
+*MARKETING-LOG.txt
+TO-DECIDE-USER*
+TASKPLAN_*.md
+
+# Cloud-sync host conflict copies
+*-ASUS-GEI*
+*-WORKSTATION-LG*
+*-IDEAPAD-GEI*
+*-SURFACE-LAPTOP*
+*_WORKSTATION*
+*-WORKSTATION.*
+
+# OS, editor & agent temporary directories
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+ehthumbs.db
+*.swp
+*.swo
+.claude/
+.codex/
+.gemini/
+.agent/
